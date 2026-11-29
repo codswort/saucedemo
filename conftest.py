@@ -1,28 +1,59 @@
+import allure
 import pytest
 from selenium import webdriver
-from selenium.webdriver.chrome.options import Options
 
+def pytest_addoption(parser):
+    parser.addoption(
+        "--browser",
+        action="store",
+        default="chrome",
+        choices=["chrome", "edge"]
+    )
+    parser.addoption(
+        "--headless",
+        action="store_true",
+        default=False
+    )
 
 @pytest.fixture
-def browser():
-    options = Options()
+def driver(request):
+    browser = request.config.getoption("--browser")
+    headless = request.config.getoption("--headless")
 
-    # отключается менеджер паролей Chrome
-    chrome_prefs = {
-        "credentials_enable_service": False,
-        "profile.password_manager_enabled": False,
-    }
+    with allure.step("Инициализация драйвера"):
+        if browser == "chrome":
+            options = webdriver.ChromeOptions()
+            if headless:
+                options.add_argument("--headless")
 
-    options.add_experimental_option("prefs", chrome_prefs)
+        # отключается менеджер паролей Chrome
+            chrome_prefs = {
+                "credentials_enable_service": False,
+                "profile.password_manager_enabled": False,
+            }
 
-    # настройки браузера
-    options.add_argument("--incognito")
-    options.add_argument("--start-maximized")
-    options.add_argument("--disable-notifications")
-    options.add_argument("--disable-popup-blocking")
-    options.add_argument("--disable-infobars")
+            options.add_experimental_option("prefs", chrome_prefs)
 
-    driver = webdriver.Chrome(options=options)
+        # настройки браузера
+            options.add_argument("--incognito")
+            options.add_argument("--start-maximized")
+            options.add_argument("--disable-notifications")
+            options.add_argument("--disable-popup-blocking")
+            options.add_argument("--disable-infobars")
+
+            driver = webdriver.Chrome(options=options)
+
+
+        elif browser == "edge":
+            options = webdriver.EdgeOptions()
+            if headless:
+                options.add_argument("--headless")
+            driver = webdriver.Edge(options=options)
+
+        else:
+            raise ValueError("Unknown browser", browser)
+
     driver.implicitly_wait(10)
     yield driver
-    driver.quit()
+    with allure.step("Закрытие браузера"):
+        driver.quit()
