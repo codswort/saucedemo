@@ -1,7 +1,5 @@
 import allure
 import pytest
-from selenium.webdriver.common.by import By
-
 from pages.login_page import LoginPage
 
 
@@ -19,7 +17,7 @@ def test_negative_creds(driver, username, password, expected_error):
 
     allure.attach(
         driver.get_screenshot_as_png(),
-        name="Get error_text_negative_creds",
+        name="Ошибка авторизации",
         attachment_type=allure.attachment_type.PNG
     )
     assert expected_error in login_page.get_error_message()

@@ -23,7 +23,7 @@ def test_order(driver):
     products = cart_page.get_products()
     allure.attach(
         driver.get_screenshot_as_png(),
-        name="Get products",
+        name="Товары в корзине",
         attachment_type=allure.attachment_type.PNG
     )
     assert product_name in products

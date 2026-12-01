@@ -1,6 +1,5 @@
 import allure
 import pytest
-from selenium.webdriver.common.by import By
 
 from pages.login_page import LoginPage
 
@@ -15,8 +14,7 @@ def test_valid_login(driver):
 
     allure.attach(
         driver.get_screenshot_as_png(),
-        name="Get error_text_login",
+        name="Ошибка: пароль не введен",
         attachment_type=allure.attachment_type.PNG
     )
-    error_text = driver.find_element(By.CSS_SELECTOR, ".error-message-container")
-    assert error_text.text == "Epic sadface: Password is required"
+    assert login_page.get_error_message() == "Epic sadface: Password is required"

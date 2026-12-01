@@ -5,17 +5,22 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f82357f7-877e-4aa1-bb1b-ee7db2041407" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/tests/test_8_cart.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/saucedemo.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/saucedemo.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/tests/test_10_e2e.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/conftest.py" beforeDir="false" afterPath="$PROJECT_DIR$/conftest.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pages/cart_page.py" beforeDir="false" afterPath="$PROJECT_DIR$/pages/cart_page.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/checkout_page.py" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/pages/login_page.py" beforeDir="false" afterPath="$PROJECT_DIR$/pages/login_page.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pages/products_page.py" beforeDir="false" afterPath="$PROJECT_DIR$/pages/products_page.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test_cart.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/test_cart.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_1_valid_login.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_1_valid_login.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_2_valid_password.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_2_valid_password.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_3_positive_autorization.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_3_positive_autorization.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_4_locked_uer.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_4_locked_uer.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_5_parametrized.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_5_parametrized.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_6_sort_order_by_price_asc.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_6_sort_order_by_price_asc.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_7_delete_product_in_cart.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_7_delete_product_in_cart.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_8_cart.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_8_cart.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_9_logout.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_9_logout.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_e2e.py" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -55,15 +60,20 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python tests.pytest for tests.test_10_e2e.test_e2e_checkout.executor": "Run",
     "Python tests.pytest for tests.test_1_positive_login.test_valid_login.executor": "Run",
+    "Python tests.pytest for tests.test_1_valid_login.test_valid_login.executor": "Run",
     "Python tests.pytest for tests.test_2_valid_password.test_valid_login.executor": "Run",
     "Python tests.pytest for tests.test_3_positive_autorization.test_positive_autorization.executor": "Run",
     "Python tests.pytest for tests.test_4_locked_uer.test_lcoked_user.executor": "Run",
     "Python tests.pytest for tests.test_4_locked_uer.test_locked_user.executor": "Run",
     "Python tests.pytest for tests.test_5_parametrized.test_negative_creds.executor": "Run",
     "Python tests.pytest for tests.test_6_sort_order_by_price_asc.test_sort_products_acs.executor": "Run",
+    "Python tests.pytest for tests.test_7_delete_product_in_cart.test_delete_product_in_cart.executor": "Run",
+    "Python tests.pytest for tests.test_8_cart.test_order.executor": "Run",
     "Python tests.pytest for tests.test_9_logout.test_logout.executor": "Run",
     "Python tests.pytest for tests.test_delete_product_in_cart.test_delete_product_in_cart.executor": "Run",
+    "Python tests.pytest for tests.test_e2e.test_e2e_checkout.executor": "Run",
     "Python tests.pytest in test_1_positive_login.py.executor": "Run",
     "Python tests.pytest in test_cart.py.executor": "Run",
     "Python.base_page.executor": "Run",
@@ -82,8 +92,8 @@
     "settings.editor.selected.configurable": "com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable"
   }
 }]]></component>
-  <component name="RunManager" selected="Python tests.pytest for tests.test_9_logout.test_logout">
-    <configuration name="pytest for tests.test_4_locked_uer.test_locked_user" type="tests" factoryName="py.test" temporary="true" nameIsGenerated="true">
+  <component name="RunManager" selected="Python tests.pytest for tests.test_10_e2e.test_e2e_checkout">
+    <configuration name="pytest for tests.test_10_e2e.test_e2e_checkout" type="tests" factoryName="py.test" temporary="true" nameIsGenerated="true">
       <module name="saucedemo" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -98,26 +108,7 @@
       <option name="_new_keywords" value="&quot;&quot;" />
       <option name="_new_parameters" value="&quot;&quot;" />
       <option name="_new_additionalArguments" value="&quot;&quot;" />
-      <option name="_new_target" value="&quot;tests.test_4_locked_uer.test_locked_user&quot;" />
-      <option name="_new_targetType" value="&quot;PYTHON&quot;" />
-      <method v="2" />
-    </configuration>
-    <configuration name="pytest for tests.test_5_parametrized.test_negative_creds" type="tests" factoryName="py.test" temporary="true" nameIsGenerated="true">
-      <module name="saucedemo" />
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
-      <option name="IS_MODULE_SDK" value="true" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="DEBUG_JUST_MY_CODE" value="false" />
-      <option name="RUN_TOOL" value="" />
-      <option name="_new_keywords" value="&quot;&quot;" />
-      <option name="_new_parameters" value="&quot;&quot;" />
-      <option name="_new_additionalArguments" value="&quot;&quot;" />
-      <option name="_new_target" value="&quot;tests.test_5_parametrized.test_negative_creds&quot;" />
+      <option name="_new_target" value="&quot;tests.test_10_e2e.test_e2e_checkout&quot;" />
       <option name="_new_targetType" value="&quot;PYTHON&quot;" />
       <method v="2" />
     </configuration>
@@ -159,6 +150,25 @@
       <option name="_new_targetType" value="&quot;PYTHON&quot;" />
       <method v="2" />
     </configuration>
+    <configuration name="pytest for tests.test_8_cart.test_order" type="tests" factoryName="py.test" temporary="true" nameIsGenerated="true">
+      <module name="saucedemo" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <option name="RUN_TOOL" value="" />
+      <option name="_new_keywords" value="&quot;&quot;" />
+      <option name="_new_parameters" value="&quot;&quot;" />
+      <option name="_new_additionalArguments" value="&quot;&quot;" />
+      <option name="_new_target" value="&quot;tests.test_8_cart.test_order&quot;" />
+      <option name="_new_targetType" value="&quot;PYTHON&quot;" />
+      <method v="2" />
+    </configuration>
     <configuration name="pytest for tests.test_9_logout.test_logout" type="tests" factoryName="py.test" temporary="true" nameIsGenerated="true">
       <module name="saucedemo" />
       <option name="ENV_FILES" value="" />
@@ -180,11 +190,11 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Python tests.pytest for tests.test_10_e2e.test_e2e_checkout" />
         <item itemvalue="Python tests.pytest for tests.test_9_logout.test_logout" />
+        <item itemvalue="Python tests.pytest for tests.test_8_cart.test_order" />
         <item itemvalue="Python tests.pytest for tests.test_7_delete_product_in_cart.test_delete_product_in_cart" />
         <item itemvalue="Python tests.pytest for tests.test_6_sort_order_by_price_asc.test_sort_products_acs" />
-        <item itemvalue="Python tests.pytest for tests.test_5_parametrized.test_negative_creds" />
-        <item itemvalue="Python tests.pytest for tests.test_4_locked_uer.test_locked_user" />
       </list>
     </recent_temporary>
   </component>
@@ -213,23 +223,33 @@
       <breakpoints>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/tests/test_3_positive_autorization.py</url>
-          <line>10</line>
+          <line>9</line>
           <option name="timeStamp" value="2" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/tests/test_5_parametrized.py</url>
-          <line>15</line>
+          <line>13</line>
           <option name="timeStamp" value="3" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/tests/test_6_sort_order_by_price_asc.py</url>
-          <line>9</line>
-          <option name="timeStamp" value="6" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/tests/test_7_delete_product_in_cart.py</url>
           <line>10</line>
           <option name="timeStamp" value="7" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/tests/test_4_locked_uer.py</url>
+          <line>8</line>
+          <option name="timeStamp" value="9" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/tests/test_6_sort_order_by_price_asc.py</url>
+          <line>8</line>
+          <option name="timeStamp" value="13" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/tests/test_7_delete_product_in_cart.py</url>
+          <line>8</line>
+          <option name="timeStamp" value="14" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

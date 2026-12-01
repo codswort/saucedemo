@@ -1,9 +1,9 @@
 import allure
 from selenium.webdriver.common.by import By
-
 from pages.base_page import BasePage
 from pages.products_page import ProductsPage
 
+BASE_URL = "https://www.saucedemo.com/"
 
 class LoginPage(BasePage):
 
@@ -14,10 +14,10 @@ class LoginPage(BasePage):
 
     @allure.step("Открытие страницы логина")
     def open_page(self):
-        self.driver.get("https://www.saucedemo.com/")
+        self.driver.get(BASE_URL)
         return self
 
-    @allure.step("Авторизовация: user={username}")
+    @allure.step("Авторизация: user={username}")
     def login(self, username, password):
         self.input(self.USERNAME, username)
         self.input(self.PASSWORD, password)
@@ -27,6 +27,7 @@ class LoginPage(BasePage):
     def is_loaded(self):
         return super().is_loaded(self.LOGIN_BUTTON)
 
+    @allure.step("Получение текста ошибки")
     def get_error_message(self):
         return self.driver.find_element(*self.ERROR_MESSAGE).text
 

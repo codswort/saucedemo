@@ -31,7 +31,6 @@ def driver(request):
                 "credentials_enable_service": False,
                 "profile.password_manager_enabled": False,
             }
-
             options.add_experimental_option("prefs", chrome_prefs)
 
         # настройки браузера
@@ -42,7 +41,6 @@ def driver(request):
             options.add_argument("--disable-infobars")
 
             driver = webdriver.Chrome(options=options)
-
 
         elif browser == "edge":
             options = webdriver.EdgeOptions()

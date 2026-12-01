@@ -1,6 +1,7 @@
 import allure
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.select import Select
+from selenium.webdriver.support import expected_conditions as EC
 from pages.base_page import BasePage
 from pages.cart_page import CartPage
 
@@ -11,6 +12,8 @@ class ProductsPage(BasePage):
     PRODUCT_NAME = By.CSS_SELECTOR, ".inventory_item_name"
     ADD_TO_CART = By.CSS_SELECTOR, "button"
     CART_BUTTON = By.CSS_SELECTOR, "[data-test='shopping-cart-link']"
+    SORT_D_N_D = (By.CSS_SELECTOR, ".product_sort_container")
+    PRODUCT_PRICE = By.CSS_SELECTOR, ".inventory_item_price"
 
     @allure.step("Добавление товара '{product_name}' в корзину")
     def add_to_cart(self, product_name):
@@ -18,8 +21,7 @@ class ProductsPage(BasePage):
         for product in products:
             name = product.find_element(*self.PRODUCT_NAME).text
             if name == product_name:
-                button = product.find_element(*self.ADD_TO_CART)
-                button.click()
+                product.find_element(*self.ADD_TO_CART).click()
                 return self
         raise ValueError("The product was not added to the cart.")
 
@@ -28,24 +30,28 @@ class ProductsPage(BasePage):
         self.click(self.CART_BUTTON)
         return CartPage(self.driver)
 
+    @allure.step("Сортировка товаров по индексу: {sort_type}")
     def sort_by(self, sort_type):
-        dropdown = Select(self.driver.find_element(By.CSS_SELECTOR, ".product_sort_container"))
+        dropdown = Select(self.driver.find_element(*self.SORT_D_N_D))
         dropdown.select_by_index(sort_type)
         return self
 
+    @allure.step("Получение списка цен товаров")
     def get_product_prices(self):
-        prices_elements = self.driver.find_elements(By.CSS_SELECTOR, ".inventory_item_price")
+        prices_elements = self.driver.find_elements(*self.PRODUCT_PRICE)
         result = []
         for element in prices_elements:
             tmp = element.text.replace("$", "").strip()
             result.append(float(tmp))
         return result
 
+    @allure.step("Выход из системы")
     def logout(self):
-        menu = self.driver.find_element(By.CSS_SELECTOR, "[id='react-burger-menu-btn']")
-        menu.click()
-        logout_button = self.driver.find_element(By.CSS_SELECTOR, "[id='logout_sidebar_link']")
-        logout_button.click()
+        self.driver.find_element(By.CSS_SELECTOR, "[id='react-burger-menu-btn']").click()
+        self.wait.until(
+            EC.element_to_be_clickable((By.CSS_SELECTOR, "[id='logout_sidebar_link']"))
+        ).click()
+        self.wait.until(EC.url_contains("saucedemo.com"))
 
 
 
