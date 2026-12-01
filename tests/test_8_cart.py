@@ -1,5 +1,7 @@
 import allure
 import pytest
+
+from models.user import User
 from pages.login_page import LoginPage
 
 
@@ -10,11 +12,11 @@ def test_order(driver):
     product_name = "Sauce Labs Bolt T-Shirt"
     product_price = "$15.99"
     login_page = LoginPage(driver)
-
+    user = User("standard_user", "secret_sauce")
     cart_page = (
         login_page
         .open_page()
-        .login("standard_user", "secret_sauce")
+        .login(user.username, user.password)
         .add_to_cart(product_name)
         .go_to_cart()
         .wait_until_opened()

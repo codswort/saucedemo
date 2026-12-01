@@ -1,6 +1,8 @@
 import allure
 import pytest
 from selenium.webdriver.common.by import By
+
+from models.user import User
 from pages.login_page import LoginPage
 
 
@@ -8,10 +10,9 @@ from pages.login_page import LoginPage
 @allure.title("Проверяет успешную авторизацию")
 @allure.description("Проверят открытие страницы товаров при успешной авторизации")
 def test_positive_autorization(driver):
-    username = "standard_user"
-    password = "secret_sauce"
     login_page = LoginPage(driver)
-    login_page.open_page().login(username, password)
+    user = User("standard_user", "secret_sauce")
+    login_page.open_page().login(user.username, user.password)
 
     allure.attach(
         driver.get_screenshot_as_png(),

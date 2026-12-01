@@ -1,6 +1,7 @@
 import allure
 import pytest
 
+from models.user import User
 from pages.login_page import LoginPage
 
 
@@ -8,9 +9,9 @@ from pages.login_page import LoginPage
 @allure.title("Проверяет страницу авторизации (введен логин)")
 @allure.description("Проверят вывод ошибки при вводе валидного логина, если пароль не введен")
 def test_valid_login(driver):
-    username = "standard_user"
     login_page = LoginPage(driver)
-    login_page.open_page().login(username, "")
+    user = User("standard_user", "")
+    login_page.open_page().login(user.username, user.password)
 
     allure.attach(
         driver.get_screenshot_as_png(),

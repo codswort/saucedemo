@@ -1,6 +1,8 @@
 import allure
 import pytest
 from selenium.webdriver.common.by import By
+
+from models.user import User
 from pages.login_page import LoginPage
 
 
@@ -9,7 +11,8 @@ from pages.login_page import LoginPage
 @allure.description("Тест проводит авторизацию потом выходит из аккаунта, и проверяет, что выход успешен")
 def test_logout(driver):
     login_page = LoginPage(driver)
-    products_page = login_page.open_page().login("standard_user", "secret_sauce")
+    user = User("standard_user", "secret_sauce")
+    products_page = login_page.open_page().login(user.username, user.password)
     products_page.logout()
 
     allure.attach(

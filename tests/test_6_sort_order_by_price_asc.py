@@ -1,5 +1,7 @@
 import allure
 import pytest
+
+from models.user import User
 from pages.login_page import LoginPage
 
 
@@ -8,7 +10,8 @@ from pages.login_page import LoginPage
 @allure.description("Проверят товаров по цене, начиная с маньшей стоимости")
 def test_sort_products_acs(driver):
     login_page = LoginPage(driver)
-    product_page = login_page.open_page().login("standard_user", "secret_sauce")
+    user = User("standard_user", "secret_sauce")
+    product_page = login_page.open_page().login(user.username, user.password)
     product_page.sort_by(2)
     prices = product_page.get_product_prices()
 

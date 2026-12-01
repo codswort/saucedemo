@@ -2,6 +2,7 @@ import allure
 import pytest
 from selenium.webdriver.common.by import By
 
+from models.user import User
 from pages.login_page import LoginPage
 
 
@@ -16,7 +17,8 @@ def test_e2e_checkout(driver):
     first_name, second_name, postal_code = "Ильназ", "Набиев", "345"
 
     login_page = LoginPage(driver)
-    products_page = login_page.open_page().login("standard_user", "secret_sauce")
+    user = User("standard_user", "secret_sauce")
+    products_page = login_page.open_page().login(user.username, user.password)
     assert products_page.is_loaded((By.CSS_SELECTOR, ".app_logo"))
 
     cart_page = (
