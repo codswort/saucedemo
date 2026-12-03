@@ -7,7 +7,9 @@ from pages.finish_page import FinishPage
 
 class CheckoutPage(BasePage):
 
-    ENTER_FORM = By.CSS_SELECTOR, ".form_input"
+    FIRST_NAME = By.CSS_SELECTOR, "[id='first-name']"
+    LAST_NAME = By.CSS_SELECTOR, "[id='last-name']"
+    POSTAL_CODE = By.CSS_SELECTOR, "[id='postal-code']"
     CONTINUE_BUTTON = By.CSS_SELECTOR, ".submit-button"
     CART_ITEM = By.CSS_SELECTOR, ".cart_item"
     ITEM_NAME = By.CSS_SELECTOR, ".inventory_item_name"
@@ -28,12 +30,15 @@ class CheckoutPage(BasePage):
         return self
 
     @allure.step("Ввод информации о доставке")
-    def fill_info(self, first_name, second_name, postal_code):
+    def fill_info(self, customer):
         self.wait.until(EC.visibility_of_element_located((By.ID, "first-name")))
-        elements = self.driver.find_elements(*self.ENTER_FORM)
-        elements[0].send_keys(first_name)
-        elements[1].send_keys(second_name)
-        elements[2].send_keys(postal_code)
+        f_name = self.driver.find_element(*self.FIRST_NAME)
+        l_name = self.driver.find_element(*self.LAST_NAME)
+        p_code = self.driver.find_element(*self.POSTAL_CODE)
+
+        f_name.send_keys(customer.first_name)
+        l_name.send_keys(customer.last_name)
+        p_code.send_keys(customer.postal_code)
         self.driver.find_element(*self.CONTINUE_BUTTON).click()
         return self
 

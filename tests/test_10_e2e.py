@@ -1,7 +1,7 @@
 import allure
 import pytest
-from selenium.webdriver.common.by import By
 
+from models.CustomerInfo import CustomerInfo
 from models.user import User
 from pages.login_page import LoginPage
 
@@ -14,12 +14,12 @@ from pages.login_page import LoginPage
 def test_e2e_checkout(driver):
     product_name = "Sauce Labs Bolt T-Shirt"
     product_price = "$15.99"
-    first_name, second_name, postal_code = "Ильназ", "Набиев", "345"
+    customer = CustomerInfo(first_name="Ильназ", last_name="Набиев", postal_code="345")
 
     login_page = LoginPage(driver)
     user = User("standard_user", "secret_sauce")
-    products_page = login_page.open_page().login(user.username, user.password)
-    assert products_page.is_loaded((By.CSS_SELECTOR, ".app_logo"))
+    products_page = login_page.open_page().login_success(user.username, user.password)
+    assert products_page.get_logo_text() == "Swag Labs"
 
     cart_page = (
         products_page
@@ -31,7 +31,7 @@ def test_e2e_checkout(driver):
     assert cart_page.get_price(product_name) == product_price
 
     checkout_page = cart_page.go_to_checkout().wait_until_opened_one()
-    checkout_page.fill_info(first_name, second_name, postal_code)
+    checkout_page.fill_info(customer)
     checkout_page.wait_until_opened_two()
 
     assert product_name in checkout_page.get_products()
@@ -44,9 +44,5 @@ def test_e2e_checkout(driver):
 
     finish_page = checkout_page.go_to_finish().wait_until_opened()
 
-    allure.attach(
-        driver.get_screenshot_as_png(),
-        name="Заказ завершён",
-        attachment_type=allure.attachment_type.PNG,
-    )
+    finish_page.attach_screenshot("Заказ завершён")
     assert finish_page.get_complete_message() == "Thank you for your order!"

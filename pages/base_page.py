@@ -1,3 +1,4 @@
+import allure
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
@@ -13,10 +14,18 @@ class BasePage:
     def find_element(self, locator):
         return self.wait.until(EC.visibility_of_element_located(locator))
 
-
     def click(self, locator):
         element = self.wait.until(EC.element_to_be_clickable(locator))
         element.click()
+        return self
+
+    @allure.step("Скриншот: {name}")
+    def attach_screenshot(self, name):
+        allure.attach(
+            self.driver.get_screenshot_as_png(),
+            name=name,
+            attachment_type=allure.attachment_type.PNG
+        )
         return self
 
     def input(self, locator, text):

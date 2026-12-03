@@ -10,10 +10,12 @@ class ProductsPage(BasePage):
 
     PRODUCTS = By.CSS_SELECTOR, ".inventory_item"
     PRODUCT_NAME = By.CSS_SELECTOR, ".inventory_item_name"
-    ADD_TO_CART = By.CSS_SELECTOR, "button"
+    ADD_TO_CART = By.CSS_SELECTOR, ".btn_primary"
     CART_BUTTON = By.CSS_SELECTOR, "[data-test='shopping-cart-link']"
-    SORT_D_N_D = (By.CSS_SELECTOR, ".product_sort_container")
+    SORT_D_N_D = By.CSS_SELECTOR, ".product_sort_container"
     PRODUCT_PRICE = By.CSS_SELECTOR, ".inventory_item_price"
+    APP_LOGO = By.CSS_SELECTOR, ".app_logo"
+    LOGOUT_LINK = By.ID, "logout_sidebar_link"
 
     @allure.step("Добавление товара '{product_name}' в корзину")
     def add_to_cart(self, product_name):
@@ -53,7 +55,5 @@ class ProductsPage(BasePage):
         ).click()
         self.wait.until(EC.url_contains("saucedemo.com"))
 
-
-
-
-
+    def get_logo_text(self):
+        return  self.driver.find_element(*self.APP_LOGO).text

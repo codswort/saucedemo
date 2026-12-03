@@ -1,6 +1,5 @@
 import allure
 import pytest
-from selenium.webdriver.common.by import By
 
 from models.user import User
 from pages.login_page import LoginPage
@@ -10,15 +9,14 @@ from pages.login_page import LoginPage
 @allure.title("Проверяет успешный выход из аккаунта")
 @allure.description("Тест проводит авторизацию потом выходит из аккаунта, и проверяет, что выход успешен")
 def test_logout(driver):
-    login_page = LoginPage(driver)
     user = User("standard_user", "secret_sauce")
-    products_page = login_page.open_page().login(user.username, user.password)
-    products_page.logout()
-
-    allure.attach(
-        driver.get_screenshot_as_png(),
-        name="Страница после выхода из системы",
-        attachment_type=allure.attachment_type.PNG
+    products_page = (
+        LoginPage(driver)
+        .open_page()
+        .login_success(user.username, user.password)
     )
-    assert driver.current_url == "https://www.saucedemo.com/"
-    assert driver.find_element(By.ID, "login-button").is_displayed()
+    products_page.logout()
+    login_page = LoginPage(driver).wait_until_opened()
+
+    login_page.attach_screenshot("Страница после выхода из системы")
+    assert login_page.is_loaded()
